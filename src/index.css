@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+@theme {
+  --color-brand-orange: #FF5C00; /* Energetic Orange */
+  --color-brand-orange-light: #FF8540;
+  --color-brand-dark: #0F1115; /* Deep Gray/Black */
+  --color-brand-dark-2: #161920; 
+  --color-brand-dark-3: #1C212A;
+  --color-brand-gold: #CBA35C;
+
+  --font-sans: 'Inter', 'Noto Sans KR', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-slate-200 font-sans antialiased;
+  }
+}
+
+.outline-text {
+  -webkit-text-stroke: 1px rgba(255, 92, 0, 0.4);
+  color: transparent;
+}
+
+.glass-card {
+  @apply bg-brand-dark-2/40 backdrop-blur-xl border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-brand-orange;
+}
+
+.card-3d {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: perspective(1000px) rotateX(4deg) rotateY(-4deg) translateY(-8px);
+}
