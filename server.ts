@@ -12,20 +12,6 @@ async function startServer() {
 
   app.use(express.json());
 
-  // API Route for health check
-  app.get("/api/health", (req, res) => {
-    res.json({ status: "ok" });
-  });
-
-  // Since we should call Gemini from the frontend,
-  // let's make this endpoint just a placeholder or for logging if requested.
-  // For now, I'll keep it simple.
-  app.post("/api/diagnose", (req, res) => {
-    // In a real app, we might save this to a database
-    console.log("Diagnosis request received:", req.body);
-    res.json({ success: true, message: "Request received" });
-  });
-
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

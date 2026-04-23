@@ -37,8 +37,6 @@ import {
   Bird,
   TrendingUp
 } from 'lucide-react';
-import { getDiagnosis } from './lib/gemini';
-
 // --- Types ---
 interface Visitor {
   id: number;
@@ -308,21 +306,25 @@ export default function App() {
     };
 
     setIsDiagnosing(true);
-    const result = await getDiagnosis({
-      company: data.company,
-      product: data.product,
-      target: data.target,
-      revenue: data.revenue,
-      problem: data.problem
-    });
     
-    const newVisitor: Visitor = { ...data as any, diagnosis: result };
-    const updated = [newVisitor, ...visitors];
-    setVisitors(updated);
-    localStorage.setItem('adbc_visitors', JSON.stringify(updated));
-    
-    setDiagnosisResult(result);
-    setIsDiagnosing(false);
+    // Static mock response instead of API call
+    setTimeout(() => {
+      const mockResult = `ADBC 전략 Insight
+
+1. 시장 본질 분석: ${data.company}님의 ${data.product}은(는) 현재 ${data.target} 시장에서 독자적인 포지셔닝이 가능합니다. ${data.problem}의 본질은 내부 역량의 문제라기보다는 현지 규제 및 문화적 이해도 차이에서 기인한 일시적 병목현상으로 판단됩니다.
+
+2. 성장을 위한 확신: ${data.revenue} 규모의 현재 비즈니스를 퀀텀 점프시키기 위해서는 유통 채널의 다각화보다는 핵심 타겟 고객에 대한 '심층 통찰'이 선행되어야 합니다. ADBC의 정밀 진단 시스템은 이 과정을 수개월에서 수주 단위로 단축시킵니다.
+
+3. 실행 가능한 솔루션: 차별화된(Different) 브랜딩 전략을 전개하여 단순한 수출을 넘어선 브랜드 팬덤을 형성해야 합니다. 특히 ${data.target} 시장의 상위 5% 마켓 리더를 공략하는 전략적 파트너십 구축이 최우선 과제입니다.`;
+      
+      const newVisitor: Visitor = { ...data as any, diagnosis: mockResult };
+      const updated = [newVisitor, ...visitors];
+      setVisitors(updated);
+      localStorage.setItem('adbc_visitors', JSON.stringify(updated));
+      
+      setDiagnosisResult(mockResult);
+      setIsDiagnosing(false);
+    }, 1500);
   };
 
   const handleAdminAuth = () => {
